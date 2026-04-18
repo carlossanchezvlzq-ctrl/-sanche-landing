@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanche Agency — La precisión crea ventaja</title>
+  <meta name="description" content="Automatización e infraestructura operativa con IA para negocios que quieren operar con más orden, control y menos dependencia del dueño.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Space Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #080808;
+      --bg-card:     #111111;
+      --bg-card-hov: #151515;
+      --bg-deep:     #0C0C0C;
+      --border:      #1E1E1E;
+      --border-hov:  #2C2C2C;
+      --text-1:      #F0F0F0;
+      --text-2:      #888888;
+      --text-3:      #555555;
+      --text-4:      #333333;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-1);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 { font-family: 'Space Grotesk', sans-serif; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #1E1E1E; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #2A2A2A; }
+
+    /* ── Grid texture ── */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    /* ── Reveal on scroll ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(.22,.68,0,1.2), transform 0.65s cubic-bezier(.22,.68,0,1.2);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; }
+    .d4 { transition-delay: 0.32s; }
+    .d5 { transition-delay: 0.40s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ── Nav ── */
+    .nav-shell {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(8,8,8,0.82);
+      border: 1px solid var(--border);
+      transition: border-color 0.3s ease;
+    }
+    .nav-shell.scrolled { border-color: #2A2A2A; }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #F0F0F0; color: #080808;
+      font-family: 'Inter', sans-serif; font-weight: 600; font-size: 13.5px;
+      letter-spacing: 0.01em; padding: 13px 26px; border-radius: 8px;
+      cursor: pointer; border: none; text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: #FFFFFF; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--text-3);
+      font-family: 'Inter', sans-serif; font-weight: 500; font-size: 13.5px;
+      padding: 13px 24px; border-radius: 8px;
+      border: 1px solid var(--border); cursor: pointer; text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { border-color: #2A2A2A; color: #BBBBBB; }
+
+    /* ── Tag pill ── */
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-4); border: 1px solid #1A1A1A;
+      padding: 5px 13px; border-radius: 100px; font-family: 'Inter', sans-serif;
+    }
+    .tag-dot { width: 5px; height: 5px; border-radius: 50%; background: #2E2E2E; flex-shrink: 0; }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { background: var(--bg-card-hov); border-color: var(--border-hov); }
+    .card-static { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; }
+
+    /* ── Icon box ── */
+    .icon-box {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: #141414; border: 1px solid #222;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── Step number ── */
+    .step-n {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+      color: #2E2E2E;
+    }
+
+    /* ── Divider ── */
+    hr.dim { border: none; border-top: 1px solid #181818; }
+
+    /* ── Check list ── */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 12px;
+      color: var(--text-3); font-size: 14.5px; line-height: 1.65;
+    }
+    .checklist li svg { flex-shrink: 0; margin-top: 2px; }
+
+    /* ── Form inputs ── */
+    .field {
+      background: #0C0C0C; border: 1px solid var(--border); border-radius: 9px;
+      padding: 13px 16px; font-size: 14px; color: var(--text-1);
+      font-family: 'Inter', sans-serif; outline: none; width: 100%;
+      transition: border-color 0.2s ease;
+    }
+    .field::placeholder { color: #2E2E2E; }
+    .field:focus { border-color: #333333; }
+
+    label.lbl {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-4);
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ── Hero line anim ── */
+    @keyframes pulse-line {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+    .pulse-line { animation: pulse-line 3s ease-in-out infinite; }
+
+    /* ── Soft radial glow ── */
+    .radial-glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 68%);
+    }
+
+    /* ── Ticker / marquee ── */
+    .marquee-track { display: flex; gap: 48px; animation: marquee 28s linear infinite; white-space: nowrap; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── Pricing accent ── */
+    .card-accent {
+      background: #0F0F0F; border: 1px solid #2A2A2A; border-radius: 16px;
+    }
+
+    /* ── Mobile menu ── */
+    .mob-menu {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(8,8,8,0.95);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    /* ── Resolve bar ── */
+    .resolve-item {
+      border-right: 1px solid #181818;
+      padding: 20px 28px;
+      text-align: center;
+    }
+    .resolve-item:last-child { border-right: none; }
+
+    @media (max-width: 768px) {
+      .resolve-item { border-right: none; border-bottom: 1px solid #181818; padding: 16px 20px; }
+      .resolve-item:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ NAV ━━━ -->
+<header class="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
+  <nav class="nav-shell max-w-6xl mx-auto px-6 py-4 rounded-2xl flex items-center justify-between" id="nav">
+
+    <a href="#" style="text-decoration:none;" class="flex items-center gap-2">
+      <span class="font-heading font-bold text-[15px] text-white" style="letter-spacing:-0.01em;">SANCHE</span>
+      <span class="w-1 h-1 rounded-full" style="background:#2E2E2E;"></span>
+      <span class="font-body text-[11px] tracking-widest uppercase" style="color:#444;">Agency</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#proceso" style="color:#555;text-decoration:none;font-size:13px;transition:color 0.2s;" class="font-body" onmouseover="this.style.color='#C0C0C0'" onmouseout="this.style.color='#555'">Proceso</a>
+      <a href="#servicios" style="color:#555;text-decoration:none;font-size:13px;transition:color 0.2s;" class="font-body" onmouseover="this.style.color='#C0C0C0'" onmouseout="this.style.color='#555'">Servicios</a>
+      <a href="#precios" style="color:#555;text-decoration:none;font-size:13px;transition:color 0.2s;" class="font-body" onmouseover="this.style.color='#C0C0C0'" onmouseout="this.style.color='#555'">Precios</a>
+      <a href="#contacto" class="btn-primary" style="font-size:13px;padding:11px 22px;">Agenda diagnóstico</a>
+    </div>
+
+    <button id="mob-toggle" class="md:hidden cursor-pointer" style="background:none;border:none;color:#555;" aria-label="Menú">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 7h16M3 11h16M3 15h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+
+  <div id="mob-menu" class="mob-menu hidden max-w-6xl mx-auto mt-2 px-6 py-5" style="display:none;">
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <a href="#proceso" style="color:#888;text-decoration:none;font-size:14px;" class="font-body">Proceso</a>
+      <a href="#servicios" style="color:#888;text-decoration:none;font-size:14px;" class="font-body">Servicios</a>
+      <a href="#precios" style="color:#888;text-decoration:none;font-size:14px;" class="font-body">Precios</a>
+      <hr class="dim">
+      <a href="#contacto" class="btn-primary" style="font-size:13px;justify-content:center;">Agenda diagnóstico</a>
+    </div>
+  </div>
+</header>
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ HERO ━━━ -->
+<section class="relative min-h-screen flex items-center justify-center grid-bg overflow-hidden" style="padding-top:88px;">
+
+  <div class="radial-glow" style="width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-60%);"></div>
+  <div class="radial-glow" style="width:400px;height:400px;top:70%;left:20%;opacity:0.5;"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-48" style="background:linear-gradient(to bottom, transparent, #080808);"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto px-6 text-center py-28">
+
+    <div class="reveal mb-10 flex justify-center">
+      <span class="tag"><span class="tag-dot"></span>Automatización operativa con IA</span>
+    </div>
+
+    <h1 class="reveal d1 font-heading font-bold text-white"
+        style="font-size:clamp(52px,9vw,96px);letter-spacing:-0.035em;line-height:0.93;margin-bottom:32px;">
+      La precisión<br>
+      <span style="color:#555555;">crea ventaja.</span>
+    </h1>
+
+    <p class="reveal d2 font-body mx-auto" style="color:#666;font-size:clamp(16px,2vw,19px);max-width:560px;line-height:1.75;margin-bottom:48px;">
+      Diseñamos sistemas inteligentes para que tu negocio opere con más orden, control y menos dependencia de ti.
+    </p>
+
+    <div class="reveal d3 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#contacto" class="btn-primary">
+        Agenda tu diagnóstico
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#proceso" class="btn-ghost">Ver cómo funciona</a>
+    </div>
+
+    <div class="reveal d5 flex justify-center" style="margin-top:80px;">
+      <div class="pulse-line w-px h-14" style="background:linear-gradient(to bottom, transparent, #2E2E2E, transparent);"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ MARQUEE ━━━ -->
+<div class="overflow-hidden py-5" style="border-top:1px solid #141414;border-bottom:1px solid #141414;">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROBLEMA ━━━ -->
+<section class="py-32 max-w-6xl mx-auto px-6">
+
+  <div class="reveal mb-6"><span class="tag"><span class="tag-dot"></span>El problema</span></div>
+
+  <div class="grid md:grid-cols-2 gap-16 lg:gap-24 items-start">
+    <div>
+      <h2 class="reveal font-heading font-bold text-white mb-6"
+          style="font-size:clamp(32px,4vw,46px);letter-spacing:-0.025em;line-height:1.08;">
+        Tu negocio funciona.<br>
+        <span style="color:#555;">Pero funciona<br>a medias.</span>
+      </h2>
+      <p class="reveal font-body mb-4" style="color:#666;font-size:16px;line-height:1.8;">
+        Muchos negocios operan con procesos manuales improvisados. La información se pierde entre WhatsApp, libretas y mensajes sin responder. Eso genera caos, errores y poca visibilidad sobre lo que realmente pasa.
+      </p>
+      <p class="reveal font-body" style="color:#444;font-size:15px;line-height:1.8;">
+        El negocio no mejora solo por trabajar más. Mejora cuando opera con precisión, claridad y estructura.
+      </p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+
+      <div class="reveal card cursor-default p-5 flex items-start gap-4">
+        <div class="icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h3l2-4 2 8 2-4h1" stroke="#555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <p class="font-body font-medium text-[14px] mb-1" style="color:#E8E8E8;">Mensajes que no se responden a tiempo</p>
+          <p class="font-body text-[13px] leading-relaxed" style="color:#444;">Clientes perdidos por falta de seguimiento en WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="reveal d1 card cursor-default p-5 flex items-start gap-4">
+        <div class="icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="3" width="10" height="9" rx="1.5" stroke="#555" stroke-width="1.2"/><path d="M5 2v2M9 2v2M2 6.5h10" stroke="#555" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <p class="font-body font-medium text-[14px] mb-1" style="color:#E8E8E8;">Agenda desordenada y sin control</p>
+          <p class="font-body text-[13px] leading-relaxed" style="color:#444;">Citas sin confirmar, cruces y caos en la gestión del tiempo.</p>
+        </div>
+      </div>
+
+      <div class="reveal d2 card cursor-default p-5 flex items-start gap-4">
+        <div class="icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#555" stroke-width="1.2"/><path d="M7 4v3l2 2" stroke="#555" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <p class="font-body font-medium text-[14px] mb-1" style="color:#E8E8E8;">Tiempo en tareas que no escalan</p>
+          <p class="font-body text-[13px] leading-relaxed" style="color:#444;">El dueño atrapado en operación manual que debería automatizarse.</p>
+        </div>
+      </div>
+
+      <div class="reveal d3 card cursor-default p-5 flex items-start gap-4">
+        <div class="icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 10.5L5 7l3 2.5 4-6" stroke="#555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <p class="font-body font-medium text-[14px] mb-1" style="color:#E8E8E8;">Sin visibilidad sobre la operación</p>
+          <p class="font-body text-[13px] leading-relaxed" style="color:#444;">No sabes qué pasa realmente dentro del negocio.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<hr class="dim max-w-6xl mx-auto">
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ DIFERENCIADORES ━━━ -->
+<section class="py-32 max-w-6xl mx-auto px-6">
+
+  <div class="reveal mb-6"><span class="tag"><span class="tag-dot"></span>Por qué Sanche</span></div>
+
+  <h2 class="reveal font-heading font-bold text-white mb-16"
+      style="font-size:clamp(32px,4vw,46px);letter-spacing:-0.025em;line-height:1.08;">
+    No aplicamos plantillas.<br>
+    <span style="color:#555;">Construimos tu sistema.</span>
+  </h2>
+
+  <div class="grid md:grid-cols-3 gap-4">
+
+    <div class="reveal card cursor-default p-8 flex flex-col gap-5">
+      <div class="icon-box" style="width:40px;height:40px;border-radius:12px;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h8M2 12h5" stroke="#666" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h3 class="font-heading font-semibold text-[17px] text-white mb-2.5 leading-snug">Primero entendemos tu negocio</h3>
+        <p class="font-body text-[14px] leading-relaxed" style="color:#444;">Antes de construir cualquier automatización, analizamos a fondo cómo opera tu negocio.</p>
+      </div>
+    </div>
+
+    <div class="reveal d1 card cursor-default p-8 flex flex-col gap-5">
+      <div class="icon-box" style="width:40px;height:40px;border-radius:12px;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.5" stroke="#666" stroke-width="1.3"/><rect x="9" y="2" width="5" height="5" rx="1.5" stroke="#666" stroke-width="1.3"/><rect x="2" y="9" width="5" height="5" rx="1.5" stroke="#666" stroke-width="1.3"/><path d="M9 11.5h5M11.5 9v5" stroke="#666" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h3 class="font-heading font-semibold text-[17px] text-white mb-2.5 leading-snug">Estructura real, no conexiones sueltas</h3>
+        <p class="font-body text-[14px] leading-relaxed" style="color:#444;">Diseñamos sistemas con lógica operativa. No conectamos herramientas al azar esperando que funcione.</p>
+      </div>
+    </div>
+
+    <div class="reveal d2 card cursor-default p-8 flex flex-col gap-5">
+      <div class="icon-box" style="width:40px;height:40px;border-radius:12px;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#666" stroke-width="1.3"/><path d="M5.5 8l2 2 3-3" stroke="#666" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h3 class="font-heading font-semibold text-[17px] text-white mb-2.5 leading-snug">Claridad sin tecnicismos</h3>
+        <p class="font-body text-[14px] leading-relaxed" style="color:#444;">Lo complejo se resuelve internamente. Al cliente siempre le llega claridad, nunca complejidad.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<hr class="dim max-w-6xl mx-auto">
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PROCESO ━━━ -->
+<section id="proceso" class="py-32 max-w-6xl mx-auto px-6">
+
+  <div class="reveal mb-6"><span class="tag"><span class="tag-dot"></span>Cómo trabajamos</span></div>
+
+  <div class="grid md:grid-cols-2 gap-12 items-end mb-16">
+    <h2 class="reveal font-heading font-bold text-white"
+        style="font-size:clamp(32px,4vw,46px);letter-spacing:-0.025em;line-height:1.08;">
+      Cuatro pasos.<br>
+      <span style="color:#555;">Un sistema preciso.</span>
+    </h2>
+    <p class="reveal font-body" style="color:#666;font-size:16px;line-height:1.8;">
+      No aplicamos plantillas. Primero entendemos cómo funciona tu negocio y después construimos el sistema correcto para automatizarlo.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+
+    <div class="reveal card cursor-default p-7 flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <span class="step-n">01</span>
+        <div class="icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 3h10M2 6h10M2 9h6" stroke="#555" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-2.5">Diagnóstico</h3>
+        <p class="font-body text-[13px] leading-relaxed" style="color:#444;">Analizamos tu operación, identificamos tareas repetitivas y detectamos dónde la automatización genera más impacto.</p>
+      </div>
+    </div>
+
+    <div class="reveal d1 card cursor-default p-7 flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <span class="step-n">02</span>
+        <div class="icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="4" height="4" rx="1" stroke="#555" stroke-width="1.2"/><rect x="8" y="2" width="4" height="4" rx="1" stroke="#555" stroke-width="1.2"/><rect x="2" y="8" width="4" height="4" rx="1" stroke="#555" stroke-width="1.2"/><path d="M10 8v4M8 10h4" stroke="#555" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-2.5">Diseño del sistema</h3>
+        <p class="font-body text-[13px] leading-relaxed" style="color:#444;">Diseñamos el sistema de automatización adaptado a tu operación, conectando herramientas, procesos y flujos de trabajo.</p>
+      </div>
+    </div>
+
+    <div class="reveal d2 card cursor-default p-7 flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <span class="step-n">03</span>
+        <div class="icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 9l2.5-2.5 2 2L11 4" stroke="#555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-2.5">Implementación</h3>
+        <p class="font-body text-[13px] leading-relaxed" style="color:#444;">Construimos e integramos las automatizaciones para que el sistema funcione de forma estable dentro de tu negocio.</p>
+      </div>
+    </div>
+
+    <div class="reveal d3 card cursor-default p-7 flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <span class="step-n">04</span>
+        <div class="icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="2.5" stroke="#555" stroke-width="1.2"/><path d="M7 1.5v1.5M7 11v1.5M1.5 7H3M11 7h1.5M3.2 3.2l1 1M9.8 9.8l1 1M10.8 3.2l-1 1M4.2 9.8l-1 1" stroke="#555" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-2.5">Optimización continua</h3>
+        <p class="font-body text-[13px] leading-relaxed" style="color:#444;">Monitoreamos, mejoramos y optimizamos el sistema para aumentar la eficiencia y el control operativo.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<hr class="dim max-w-6xl mx-auto">
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRODUCTO ESTRELLA ━━━ -->
+<section id="servicios" class="py-32 max-w-6xl mx-auto px-6">
+
+  <div class="reveal mb-6"><span class="tag"><span class="tag-dot"></span>Producto estrella</span></div>
+
+  <div class="grid md:grid-cols-2 gap-16 lg:gap-24 items-center mb-14">
+
+    <div>
+      <h2 class="reveal font-heading font-bold text-white mb-6"
+          style="font-size:clamp(36px,5vw,56px);letter-spacing:-0.03em;line-height:1.0;">
+        Sistema<br>Recepcionista.
+      </h2>
+      <p class="reveal font-body mb-8" style="color:#666;font-size:16px;line-height:1.8;">
+        Automatización completa de la recepción y gestión de clientes para negocios con citas. Reduce pérdida de clientes, organiza tu agenda y elimina la dependencia manual desde el primer mensaje.
+      </p>
+      <div class="reveal">
+        <a href="#contacto" class="btn-primary">
+          Quiero este sistema
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+
+      <div class="reveal card cursor-default p-5 flex flex-col gap-4">
+        <div class="icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M12 9.5a1 1 0 01-1 1H4L1.5 13V3a1 1 0 011-1h8.5a1 1 0 011 1v6.5z" stroke="#555" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <p class="font-body font-medium text-[13.5px] mb-1" style="color:#E8E8E8;">Respuesta automática</p>
+          <p class="font-body text-[12px] leading-relaxed" style="color:#444;">WhatsApp con IA integrada</p>
+        </div>
+      </div>
+
+      <div class="reveal d1 card cursor-default p-5 flex flex-col gap-4">
+        <div class="icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="2" y="3" width="10" height="9" rx="1.5" stroke="#555" stroke-width="1.2"/><path d="M5 2v2M9 2v2M2 6.5h10" stroke="#555" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <p class="font-body font-medium text-[13.5px] mb-1" style="color:#E8E8E8;">Agenda automática</p>
+          <p class="font-body text-[12px] leading-relaxed" style="color:#444;">Citas sin intervención manual</p>
+        </div>
+      </div>
+
+      <div class="reveal d2 card cursor-default p-5 flex flex-col gap-4">
+        <div class="icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="4.5" r="2.5" stroke="#555" stroke-width="1.2"/><path d="M2 12c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="#555" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <p class="font-body font-medium text-[13.5px] mb-1" style="color:#E8E8E8;">CRM de clientes</p>
+          <p class="font-body text-[12px] leading-relaxed" style="color:#444;">Base organizada y consultable</p>
+        </div>
+      </div>
+
+      <div class="reveal d3 card cursor-default p-5 flex flex-col gap-4">
+        <div class="icon-box">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 9l3-3 2.5 2 3-4.5" stroke="#555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="2" stroke="#555" stroke-width="1.2"/></svg>
+        </div>
+        <div>
+          <p class="font-body font-medium text-[13.5px] mb-1" style="color:#E8E8E8;">Recordatorios</p>
+          <p class="font-body text-[12px] leading-relaxed" style="color:#444;">Seguimiento automático de citas</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Resolve bar -->
+  <div class="reveal card-static overflow-hidden">
+    <div class="px-7 py-4" style="border-bottom:1px solid #181818;">
+      <p class="font-body font-semibold text-[11px] tracking-widest uppercase" style="color:#2E2E2E;">Lo que resuelve</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+      <div class="resolve-item"><p class="font-body font-medium text-[13px]" style="color:#888;">Mensajes perdidos</p></div>
+      <div class="resolve-item"><p class="font-body font-medium text-[13px]" style="color:#888;">Citas sin confirmar</p></div>
+      <div class="resolve-item"><p class="font-body font-medium text-[13px]" style="color:#888;">Sin seguimiento</p></div>
+      <div class="resolve-item"><p class="font-body font-medium text-[13px]" style="color:#888;">Clientes desorganizados</p></div>
+      <div class="resolve-item"><p class="font-body font-medium text-[13px]" style="color:#888;">Gestión manual</p></div>
+      <div class="resolve-item"><p class="font-body font-medium text-[13px]" style="color:#888;">Dependencia del dueño</p></div>
+    </div>
+  </div>
+
+</section>
+
+
+<hr class="dim max-w-6xl mx-auto">
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PARA QUIÉN ━━━ -->
+<section class="py-32 max-w-6xl mx-auto px-6">
+
+  <div class="reveal mb-6"><span class="tag"><span class="tag-dot"></span>Para quién es</span></div>
+
+  <div class="grid md:grid-cols-2 gap-16 lg:gap-24 items-start mb-14">
+
+    <h2 class="reveal font-heading font-bold text-white"
+        style="font-size:clamp(32px,4vw,46px);letter-spacing:-0.025em;line-height:1.08;">
+      Negocios que ya<br>funcionan.
+      <span style="color:#555;display:block;margin-top:4px;">Que necesitan<br>operar mejor.</span>
+    </h2>
+
+    <div>
+      <p class="reveal font-body mb-8" style="color:#666;font-size:16px;line-height:1.8;">
+        No es un negocio en cero. Es un negocio ya andando que necesita un <span style="color:#888;font-weight:500;">power-up</span> en organización y control operativo. Ya tiene clientes. Ya vive fricción interna. Aún no puede —o no quiere— contratar una recepción completa.
+      </p>
+      <ul class="reveal checklist">
+        <li>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#555" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Ya tiene clientes y operación activa
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#555" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Sigue gestionando clientes y agenda manualmente
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#555" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Pierde tiempo en tareas que no deberían depender de él
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#555" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Quiere orden y control sin contratar de inmediato
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:12px;">
+    <div class="reveal card cursor-default px-5 py-3" style="border-radius:10px;"><span class="font-body font-medium text-[13px]" style="color:#777;">Clínicas dentales</span></div>
+    <div class="reveal d1 card cursor-default px-5 py-3" style="border-radius:10px;"><span class="font-body font-medium text-[13px]" style="color:#777;">Dentistas</span></div>
+    <div class="reveal d2 card cursor-default px-5 py-3" style="border-radius:10px;"><span class="font-body font-medium text-[13px]" style="color:#777;">Estéticas</span></div>
+    <div class="reveal d3 card cursor-default px-5 py-3" style="border-radius:10px;"><span class="font-body font-medium text-[13px]" style="color:#777;">Estéticas caninas</span></div>
+    <div class="reveal d4 card cursor-default px-5 py-3" style="border-radius:10px;"><span class="font-body font-medium text-[13px]" style="color:#777;">Barberías</span></div>
+    <div class="reveal d5 card cursor-default px-5 py-3" style="border-radius:10px;"><span class="font-body font-medium text-[13px]" style="color:#777;">Negocios de servicios con citas</span></div>
+  </div>
+
+</section>
+
+
+<hr class="dim max-w-6xl mx-auto">
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ PRECIOS ━━━ -->
+<section id="precios" class="py-32 max-w-6xl mx-auto px-6">
+
+  <div class="reveal mb-6"><span class="tag"><span class="tag-dot"></span>Precios</span></div>
+
+  <div class="grid md:grid-cols-2 gap-12 items-end mb-14">
+    <h2 class="reveal font-heading font-bold text-white"
+        style="font-size:clamp(32px,4vw,46px);letter-spacing:-0.025em;line-height:1.08;">
+      Inversión estructurada.
+    </h2>
+    <p class="reveal font-body" style="color:#666;font-size:16px;line-height:1.8;">
+      Tres planes del Sistema Recepcionista. Elige según la escala de tu operación.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-4" style="align-items:stretch;">
+
+    <!-- Básico -->
+    <div class="reveal card-static p-8 flex flex-col" style="gap:0;">
+      <!-- Nombre del plan -->
+      <p class="font-heading font-semibold mb-6" style="font-size:19px;letter-spacing:-0.015em;color:#D0D0D0;">Básico</p>
+      <!-- Lista con altura mínima fija para alinear precios -->
+      <ul class="checklist" style="flex:1;min-height:196px;">
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#444" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Recepcionista WhatsApp</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#444" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Agenda automática</li>
+      </ul>
+      <!-- Divisor -->
+      <hr class="dim" style="margin:24px 0;">
+      <!-- Bloque de precio: precio grande → IMPLEMENTACIÓN → mensual -->
+      <div>
+        <p class="font-heading font-bold text-white" style="font-size:38px;letter-spacing:-0.03em;line-height:1;margin-bottom:7px;">$1,500 <span class="font-body font-normal" style="font-size:15px;color:#555;letter-spacing:0;">MXN</span></p>
+        <p class="font-body font-semibold" style="font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#2C2C2C;margin-bottom:18px;">Implementación</p>
+        <p class="font-heading font-medium" style="font-size:19px;letter-spacing:-0.01em;color:#4A4A4A;">$700 <span class="font-body font-normal" style="font-size:13px;color:#383838;letter-spacing:0;">MXN / mes</span></p>
+      </div>
+    </div>
+
+    <!-- Profesional -->
+    <div class="reveal d1 card-accent p-8 flex flex-col" style="gap:0;">
+      <p class="font-heading font-semibold mb-6" style="font-size:19px;letter-spacing:-0.015em;color:#D0D0D0;">Profesional</p>
+      <ul class="checklist" style="flex:1;min-height:196px;">
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#444" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Recepcionista WhatsApp</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#444" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Agenda automática</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#444" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>CRM de clientes</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#444" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Recordatorios</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#444" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Seguimiento</li>
+      </ul>
+      <hr class="dim" style="margin:24px 0;">
+      <div>
+        <p class="font-heading font-bold text-white" style="font-size:38px;letter-spacing:-0.03em;line-height:1;margin-bottom:7px;">$2,500 <span class="font-body font-normal" style="font-size:15px;color:#555;letter-spacing:0;">MXN</span></p>
+        <p class="font-body font-semibold" style="font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#2C2C2C;margin-bottom:18px;">Implementación</p>
+        <p class="font-heading font-medium" style="font-size:19px;letter-spacing:-0.01em;color:#4A4A4A;">$1,000 <span class="font-body font-normal" style="font-size:13px;color:#383838;letter-spacing:0;">MXN / mes</span></p>
+      </div>
+    </div>
+
+    <!-- Premium -->
+    <div class="reveal d2 card-static p-8 flex flex-col" style="gap:0;">
+      <p class="font-heading font-semibold mb-6" style="font-size:19px;letter-spacing:-0.015em;color:#D0D0D0;">Premium</p>
+      <ul class="checklist" style="flex:1;min-height:196px;">
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#444" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Todo lo del plan Profesional</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#444" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Sistema de reseñas</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#444" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Campañas automáticas</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#444" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Reportes automáticos</li>
+        <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7.5" stroke="#2A2A2A"/><path d="M5 8l2.5 2.5L11 5.5" stroke="#444" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Integraciones extra</li>
+      </ul>
+      <hr class="dim" style="margin:24px 0;">
+      <div>
+        <p class="font-heading font-bold text-white" style="font-size:38px;letter-spacing:-0.03em;line-height:1;margin-bottom:7px;">$3,900 <span class="font-body font-normal" style="font-size:15px;color:#555;letter-spacing:0;">MXN</span></p>
+        <p class="font-body font-semibold" style="font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#2C2C2C;margin-bottom:18px;">Implementación</p>
+        <p class="font-heading font-medium" style="font-size:19px;letter-spacing:-0.01em;color:#4A4A4A;">$1,600 <span class="font-body font-normal" style="font-size:13px;color:#383838;letter-spacing:0;">MXN / mes</span></p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="reveal mt-6" style="border:1px solid #181818;border-radius:12px;padding:18px 22px;background:#0A0A0A;">
+    <p class="font-body font-semibold text-[11px] tracking-widest uppercase mb-2" style="color:#2A2A2A;">No incluye</p>
+    <p class="font-body text-[13px] leading-relaxed" style="color:#333;">Marketing · Gestión de redes sociales · Generación de leads · Servicios fuera del enfoque de automatización operativa</p>
+  </div>
+
+</section>
+
+
+<hr class="dim max-w-6xl mx-auto">
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ CTA FINAL / CONTACTO ━━━ -->
+<section id="contacto" class="py-32 max-w-6xl mx-auto px-6">
+
+  <div class="grid md:grid-cols-2 gap-16 lg:gap-24 items-start">
+
+    <div>
+      <div class="reveal mb-6"><span class="tag"><span class="tag-dot"></span>Siguiente paso</span></div>
+
+      <h2 class="reveal font-heading font-bold text-white mb-6"
+          style="font-size:clamp(36px,5vw,58px);letter-spacing:-0.03em;line-height:1.0;">
+        Menos improvisación.<br>
+        Más sistema.<br>
+        <span style="color:#555;">Más control.</span>
+      </h2>
+
+      <p class="reveal font-body mb-10" style="color:#666;font-size:16px;line-height:1.8;max-width:440px;">
+        Agenda tu diagnóstico gratuito. Analizamos cómo opera tu negocio y te mostramos exactamente dónde y cómo automatizar.
+      </p>
+
+      <div class="reveal" style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="icon-box" style="width:30px;height:30px;border-radius:8px;">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v5M6 9v1" stroke="#555" stroke-width="1.3" stroke-linecap="round"/><circle cx="6" cy="6" r="5" stroke="#555" stroke-width="1.2"/></svg>
+          </div>
+          <p class="font-body text-[14px]" style="color:#555;">Sin costo de diagnóstico inicial</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="icon-box" style="width:30px;height:30px;border-radius:8px;">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="#555" stroke-width="1.2"/><path d="M4 6l1.5 1.5L8 4" stroke="#555" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="font-body text-[14px]" style="color:#555;">Sistema diseñado a la medida de tu operación</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="icon-box" style="width:30px;height:30px;border-radius:8px;">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1.5v1M6 9.5v1M1.5 6h1M9.5 6h1M3 3l.7.7M8.3 8.3l.7.7M9 3l-.7.7M3.7 8.3L3 9" stroke="#555" stroke-width="1.2" stroke-linecap="round"/><circle cx="6" cy="6" r="2" stroke="#555" stroke-width="1.2"/></svg>
+          </div>
+          <p class="font-body text-[14px]" style="color:#555;">Acompañamiento continuo post-implementación</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="reveal">
+      <div class="card-static" style="border-radius:20px;padding:32px;">
+        <p class="font-body text-[13px] mb-7 leading-relaxed" style="color:#555;">
+          Completa el formulario y un especialista de Sanche Agency se pondrá en contacto para coordinar tu diagnóstico.
+        </p>
+
+        <form id="contact-form" style="display:flex;flex-direction:column;gap:20px;">
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label for="inp-name" class="lbl">Nombre</label>
+            <input id="inp-name" class="field" type="text" placeholder="Tu nombre completo" required autocomplete="name">
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label for="inp-phone" class="lbl">WhatsApp</label>
+            <input id="inp-phone" class="field" type="tel" placeholder="+52 000 000 0000" required autocomplete="tel">
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label for="inp-biz" class="lbl">Tipo de negocio</label>
+            <input id="inp-biz" class="field" type="text" placeholder="Estética, clínica, barbería…" required>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label for="inp-msg" class="lbl">¿Cuál es tu mayor problema operativo?</label>
+            <textarea id="inp-msg" class="field" rows="3" placeholder="Cuéntame brevemente qué proceso te genera más caos..." style="resize:vertical;min-height:84px;"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submit-btn" style="justify-content:center;margin-top:4px;">
+            Solicitar diagnóstico gratuito
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <p class="font-body text-center" style="font-size:11px;color:#2E2E2E;">Tu información es confidencial. Sin spam.</p>
+        </form>
+
+        <div id="form-success" style="display:none;text-align:center;padding:32px 0;">
+          <div class="icon-box" style="width:48px;height:48px;border-radius:14px;margin:0 auto 16px;">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="#888" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="font-heading font-semibold text-[17px] text-white mb-2">Solicitud enviada</p>
+          <p class="font-body text-[14px]" style="color:#555;">Te contactamos en las próximas horas.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ FOOTER ━━━ -->
+<footer style="border-top:1px solid #141414;" class="py-14">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-10">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <span class="font-heading font-bold text-[15px] text-white" style="letter-spacing:-0.01em;">SANCHE</span>
+          <span style="width:4px;height:4px;border-radius:50%;background:#2E2E2E;"></span>
+          <span class="font-body text-[11px] tracking-widest uppercase" style="color:#333;">Agency</span>
+        </div>
+        <p class="font-body text-[13px] leading-relaxed" style="color:#333;max-width:280px;">
+          Automatización e infraestructura operativa para negocios que quieren operar mejor.
+        </p>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:32px 40px;">
+        <a href="#proceso" style="color:#333;text-decoration:none;font-size:13px;" class="font-body" onmouseover="this.style.color='#777'" onmouseout="this.style.color='#333'">Proceso</a>
+        <a href="#servicios" style="color:#333;text-decoration:none;font-size:13px;" class="font-body" onmouseover="this.style.color='#777'" onmouseout="this.style.color='#333'">Servicios</a>
+        <a href="#precios" style="color:#333;text-decoration:none;font-size:13px;" class="font-body" onmouseover="this.style.color='#777'" onmouseout="this.style.color='#333'">Precios</a>
+        <a href="#contacto" style="color:#333;text-decoration:none;font-size:13px;" class="font-body" onmouseover="this.style.color='#777'" onmouseout="this.style.color='#333'">Contacto</a>
+      </div>
+    </div>
+
+    <hr class="dim">
+
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 mt-7">
+      <p class="font-body text-[12px]" style="color:#222;">© 2025 Sanche Agency. Todos los derechos reservados.</p>
+      <p class="font-body text-[12px]" style="color:#1E1E1E;font-style:italic;">La precisión crea ventaja.</p>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ SCRIPTS ━━━ -->
+<script>
+  // ── Marquee ──
+  const marqueeData = [
+    'Automatización', 'Infraestructura operativa', 'Precisión',
+    'Control', 'Eficiencia', 'Sistemas inteligentes', 'Orden operativo', 'Simplicidad'
+  ];
+  const track = document.getElementById('marquee-track');
+  if (track) {
+    const buildItems = () => marqueeData.map(w =>
+      `<span class="font-heading font-medium" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#2A2A2A;">${w}</span>
+       <span style="color:#1A1A1A;font-size:9px;">✦</span>`
+    ).join('');
+    track.innerHTML = buildItems() + buildItems(); // duplicate for loop
+  }
+
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.07, rootMargin: '0px 0px -28px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // ── Nav scroll state ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ── Mobile menu ──
+  const mobToggle = document.getElementById('mob-toggle');
+  const mobMenu   = document.getElementById('mob-menu');
+  let menuOpen = false;
+  mobToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobMenu.style.display = menuOpen ? 'block' : 'none';
+  });
+  mobMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menuOpen = false;
+    mobMenu.style.display = 'none';
+  }));
+
+  // ── Form ──
+  const form      = document.getElementById('contact-form');
+  const success   = document.getElementById('form-success');
+  const submitBtn = document.getElementById('submit-btn');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.5';
+    submitBtn.innerHTML = 'Enviando…';
+    setTimeout(() => {
+      form.style.display = 'none';
+      success.style.display = 'block';
+    }, 900);
+  });
+
+  // ── Smooth anchor scroll (offset for fixed nav) ──
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const id = this.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
